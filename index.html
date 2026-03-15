@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BiRAGAS — Investor Presentation | Ayass Bioscience LLC</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #06090f;
+    --bg2: #0c1220;
+    --card: #111a2e;
+    --card2: #162036;
+    --border: #1e2d4a;
+    --accent: #2563eb;
+    --accent-l: #3b82f6;
+    --accent-ll: #60a5fa;
+    --cyan: #06b6d4;
+    --green: #10b981;
+    --green-d: #059669;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --purple: #8b5cf6;
+    --pink: #ec4899;
+    --teal: #14b8a6;
+    --gold: #fbbf24;
+    --text: #cbd5e1;
+    --text-dim: #64748b;
+    --text-bright: #f1f5f9;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== SLIDE SYSTEM ===== */
+  .slide {
+    min-height: 100vh;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide-inner {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .slide-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* ===== TYPOGRAPHY ===== */
+  .slide-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-l);
+    margin-bottom: 16px;
+  }
+  .slide-title {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .slide-subtitle {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text-dim);
+    margin-bottom: 40px;
+    max-width: 800px;
+  }
+  h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 12px;
+  }
+
+  /* ===== HERO SLIDE ===== */
+  .hero {
+    background: linear-gradient(135deg, #06090f 0%, #0c1a3a 40%, #0f1f45 60%, #06090f 100%);
+    text-align: center;
+    padding: 100px 80px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -300px; left: 50%; transform: translateX(-50%);
+    width: 1200px; height: 1200px;
+    background: radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-logo {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--accent-ll);
+    margin-bottom: 32px;
+    opacity: 0.8;
+  }
+  .hero .slide-title {
+    font-size: 72px;
+    background: linear-gradient(135deg, #fff 0%, #93c5fd 50%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+  }
+  .hero .slide-subtitle {
+    font-size: 24px;
+    color: var(--text);
+    margin: 0 auto 20px;
+    max-width: 900px;
+  }
+  .hero-tagline {
+    font-size: 16px;
+    color: var(--text-dim);
+    margin-bottom: 50px;
+    font-style: italic;
+  }
+  .hero-metrics {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .hero-metric {
+    text-align: center;
+  }
+  .hero-metric .val {
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .hero-metric .lbl {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 6px;
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 10px 28px;
+    border: 1px solid var(--accent);
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-ll);
+    margin-top: 20px;
+  }
+
+  /* ===== GRIDS ===== */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+  .card-accent {
+    border-top: 3px solid var(--accent-l);
+  }
+  .card-num {
+    font-size: 42px;
+    font-weight: 900;
+    opacity: 0.06;
+    position: absolute;
+    top: 12px; right: 18px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 8px;
+  }
+  .card-text {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+
+  /* ===== STAT BOXES ===== */
+  .stat-box {
+    text-align: center;
+    padding: 24px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .stat-val {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-lbl {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  /* ===== PROBLEM STATEMENT ===== */
+  .problem-box {
+    background: linear-gradient(135deg, rgba(239,68,68,0.06), rgba(239,68,68,0.02));
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 16px;
+    padding: 36px;
+    margin-bottom: 30px;
+  }
+  .solution-box {
+    background: linear-gradient(135deg, rgba(16,185,129,0.06), rgba(16,185,129,0.02));
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 16px;
+    padding: 36px;
+  }
+
+  /* ===== PIPELINE FLOW ===== */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .flow-step {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 22px 16px;
+    text-align: center;
+    position: relative;
+  }
+  .flow-step:first-child { border-radius: 14px 0 0 14px; }
+  .flow-step:last-child { border-radius: 0 14px 14px 0; }
+  .flow-step:not(:last-child)::after {
+    content: '▸';
+    position: absolute;
+    right: -10px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--accent-l);
+    z-index: 2;
+  }
+  .flow-num {
+    display: inline-flex;
+    width: 30px; height: 30px;
+    align-items: center; justify-content: center;
+    border-radius: 50%;
+    font-size: 13px; font-weight: 800;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .flow-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 4px;
+  }
+  .flow-desc {
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  /* ===== LAYERS ===== */
+  .layer-strip {
+    display: flex;
+    gap: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 20px 0;
+  }
+  .layer-col {
+    flex: 1;
+    padding: 24px 20px;
+    position: relative;
+  }
+  .layer-col:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -6px; top: 50%; transform: translateY(-50%);
+    font-size: 18px; font-weight: 800;
+    color: rgba(255,255,255,0.5);
+    z-index: 2;
+  }
+  .layer-tag {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 4px;
+  }
+  .layer-name {
+    font-size: 18px; font-weight: 800;
+    color: #fff; margin-bottom: 6px;
+  }
+  .layer-desc {
+    font-size: 11px; opacity: 0.7;
+    line-height: 1.5;
+  }
+
+  /* ===== EVIDENCE BARS ===== */
+  .ev-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .ev-row:last-child { border-bottom: none; }
+  .ev-weight {
+    font-size: 22px;
+    font-weight: 900;
+    min-width: 50px;
+    text-align: right;
+  }
+  .ev-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-bright);
+    min-width: 180px;
+  }
+  .ev-bar {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .ev-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  /* ===== COMPARISON TABLE ===== */
+  .comp-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0;
+  }
+  .comp-table th {
+    text-align: left;
+    padding: 14px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 2px solid var(--border);
+  }
+  .comp-table td {
+    padding: 12px 20px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .comp-table tr:hover td {
+    background: rgba(37,99,235,0.04);
+  }
+  .comp-highlight {
+    background: rgba(16,185,129,0.08) !important;
+    border-left: 3px solid var(--green);
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+    margin: 20px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 14px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent-l), var(--green));
+  }
+  .tl-item {
+    position: relative;
+    padding: 16px 0 16px 30px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -32px; top: 22px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-l);
+    background: var(--bg);
+  }
+  .tl-year {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent-ll);
+    margin-bottom: 4px;
+  }
+  .tl-text {
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  /* ===== REVENUE BARS ===== */
+  .rev-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 10px 0;
+  }
+  .rev-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-bright);
+    min-width: 200px;
+  }
+  .rev-bar {
+    flex: 1;
+    height: 28px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .rev-fill {
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* ===== USE OF PROCEEDS ===== */
+  .proceed-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .proceed-pct {
+    font-size: 24px;
+    font-weight: 900;
+    min-width: 60px;
+    text-align: right;
+  }
+  .proceed-info h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-bright);
+  }
+  .proceed-info p {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  /* ===== EXIT TABLE ===== */
+  .exit-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .exit-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-bright);
+  }
+  .exit-val {
+    font-size: 28px;
+    font-weight: 900;
+  }
+  .exit-desc {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ===== RISK GRID ===== */
+  .risk-row {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .risk-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 10px;
+    min-width: 70px;
+    text-align: center;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+  .risk-content h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 4px;
+  }
+  .risk-content p {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  /* ===== MODULE CARDS ===== */
+  .module-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .module-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .module-num {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .module-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-bright);
+    margin-bottom: 6px;
+  }
+  .module-desc {
+    font-size: 10px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ===== FOOTER ===== */
+  .slide-footer {
+    position: absolute;
+    bottom: 20px; left: 80px; right: 80px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-dim);
+    opacity: 0.5;
+  }
+
+  /* ===== CALLOUT ===== */
+  .callout {
+    border-left: 3px solid;
+    padding: 16px 24px;
+    margin: 20px 0;
+    border-radius: 0 12px 12px 0;
+    font-size: 14px;
+  }
+  .callout-blue { border-color: var(--accent-l); background: rgba(37,99,235,0.06); }
+  .callout-green { border-color: var(--green); background: rgba(16,185,129,0.06); }
+  .callout-amber { border-color: var(--amber); background: rgba(245,158,11,0.06); }
+  .callout-red { border-color: var(--red); background: rgba(239,68,68,0.06); }
+
+  /* ===== PILL ===== */
+  .pill {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1100px) {
+    .slide { padding: 40px; }
+    .grid-4, .grid-5 { grid-template-columns: repeat(2, 1fr); }
+    .grid-7 { grid-template-columns: repeat(4, 1fr); }
+    .hero .slide-title { font-size: 48px; }
+    .flow { flex-wrap: wrap; }
+    .flow-step { min-width: 140px; border-radius: 12px !important; }
+    .flow-step::after { display: none; }
+  }
+  @media (max-width: 768px) {
+    .slide { padding: 30px 20px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .hero .slide-title { font-size: 32px; }
+    .slide-title { font-size: 32px; }
+    .hero-metrics { gap: 30px; }
+    .layer-strip { flex-direction: column; }
+    .layer-col::after { display: none !important; }
+    .slide-footer { display: none; }
+  }
+
+  @media print {
+    .slide { page-break-after: always; min-height: auto; padding: 40px; }
+    body { background: #fff; color: #1a1a2e; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========================================== -->
+<!-- SLIDE 1: TITLE / HERO                      -->
+<!-- ========================================== -->
+<div class="slide hero">
+  <div class="slide-inner">
+    <div class="hero-logo">Ayass Bioscience LLC</div>
+    <div class="slide-title">BiRAGAS</div>
+    <div class="slide-subtitle">Biological Retrieval-Augmented Generation Assessment System</div>
+    <div class="hero-tagline">The world's first agentic causal inference platform for multi-omics drug discovery</div>
+    <div class="hero-metrics">
+      <div class="hero-metric"><div class="val" style="color:#ef4444">90%</div><div class="lbl">Clinical Trial<br>Failure Rate</div></div>
+      <div class="hero-metric"><div class="val" style="color:#f59e0b">$500B+</div><div class="lbl">Wasted on<br>Failed Trials</div></div>
+      <div class="hero-metric"><div class="val" style="color:#10b981">8.6M</div><div class="lbl">Biological<br>Vectors</div></div>
+      <div class="hero-metric"><div class="val" style="color:#3b82f6">7</div><div class="lbl">Intent<br>Modules</div></div>
+    </div>
+    <div class="hero-badge">Series A &mdash; $40&ndash;55M Pre-Money Valuation</div>
+  </div>
+  <div class="slide-footer"><span>Confidential</span><span>Investor Presentation v7</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 2: THE PROBLEM                       -->
+<!-- ========================================== -->
+<div class="slide" style="background:linear-gradient(180deg,var(--bg),var(--bg2))">
+  <div class="slide-inner">
+    <div class="slide-label">The Problem</div>
+    <div class="slide-title">The $500 Billion Epistemological Crisis</div>
+    <div class="slide-subtitle">The entire bioinformatics industry operates within a single, deeply limiting paradigm: correlation. This is why 90% of drug programs fail.</div>
+
+    <div class="grid-2" style="margin-top:30px">
+      <div class="problem-box">
+        <h3 style="color:#ef4444;margin-bottom:16px">The Correlation Trap</h3>
+        <div style="font-size:14px;color:var(--text);line-height:1.8">
+          <p style="margin-bottom:12px">Every existing bioinformatics tool &mdash; GWAS, RNA-seq, single-cell clustering &mdash; measures which molecular entities <strong>change together</strong>. None determines which entity <strong>causes</strong> which.</p>
+          <p style="margin-bottom:12px">This is the wrong question. A gene correlated with disease may be a <strong>cause</strong>, a <strong>consequence</strong>, or entirely <strong>coincidental</strong>.</p>
+          <p>Drug programs built on correlational evidence advance targets that are consequences &mdash; not drivers &mdash; of disease. The result: 90% clinical trial failure rates across most therapeutic categories.</p>
+        </div>
+      </div>
+      <div class="solution-box">
+        <h3 style="color:#10b981;margin-bottom:16px">The BiRAGAS Solution</h3>
+        <div style="font-size:14px;color:var(--text);line-height:1.8">
+          <p style="margin-bottom:12px">BiRAGAS is the only platform that autonomously transforms raw biological measurements into <strong>directed, causal molecular proof</strong> suitable for FDA regulatory submissions.</p>
+          <p style="margin-bottom:12px">It answers the question: <em>"Does Gene A <strong>cause</strong> Disease B, and through what molecular mechanism?"</em></p>
+          <p>Not a visualization tool. Not a statistical engine. A <strong>mechanistic discovery engine</strong> &mdash; category-defining technology.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-amber" style="margin-top:30px">
+      <strong style="color:var(--amber)">The Difference Is Worth Billions:</strong> Identifying a causal driver (not a correlated biomarker) before committing $50M+ to IND-enabling studies is the single highest-leverage decision in pharmaceutical R&D.
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>2</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 3: 6 ARCHITECTURAL LAYERS            -->
+<!-- ========================================== -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-label">Technology Foundation</div>
+    <div class="slide-title">Six Interlocking Innovation Layers</div>
+    <div class="slide-subtitle">Each layer independently represents a significant technical advancement. Together, they create a platform capability no competitor has assembled.</div>
+
+    <div class="grid-3" style="margin-top:20px">
+      <div class="card card-accent" style="border-top-color:#3b82f6">
+        <div class="card-icon" style="color:#3b82f6">&#9670;</div>
+        <div class="card-title">Layer 1: Multi-Modal Causal DAG Construction</div>
+        <div class="card-text">9 heterogeneous data streams &mdash; transcriptomics, GWAS, MR, eQTL, SIGNOR, pathways, temporal, CRISPR, deconvolution &mdash; unified into a single directed acyclic graph with Bayesian confidence scoring.</div>
+      </div>
+      <div class="card card-accent" style="border-top-color:#8b5cf6">
+        <div class="card-icon" style="color:#8b5cf6">&#9670;</div>
+        <div class="card-title">Layer 2: Mendelian Randomization Validation</div>
+        <div class="card-text">5 MR methods (IVW, Egger, Weighted Median, Mode, MR-PRESSO) + 4 sensitivity analyses use genetic variants as natural experiments to validate causal directions.</div>
+      </div>
+      <div class="card card-accent" style="border-top-color:#06b6d4">
+        <div class="card-icon" style="color:#06b6d4">&#9670;</div>
+        <div class="card-title">Layer 3: PSI Pathway-Signal Integration</div>
+        <div class="card-text">Proprietary framework integrating bottom-up patient data with top-down curated pathway knowledge. Resolves the fundamental failure of conventional pathway analysis.</div>
+      </div>
+      <div class="card card-accent" style="border-top-color:#10b981">
+        <div class="card-icon" style="color:#10b981">&#9670;</div>
+        <div class="card-title">Layer 4: Biological RAG Grounding</div>
+        <div class="card-text">8.6 million curated biological vectors anchor every causal claim against established knowledge. Years of domain-expert curation create an irreplaceable competitive moat.</div>
+      </div>
+      <div class="card card-accent" style="border-top-color:#f59e0b">
+        <div class="card-icon" style="color:#f59e0b">&#9670;</div>
+        <div class="card-title">Layer 5: 4-Layer Hallucination Mitigation</div>
+        <div class="card-text">Parallel, interdependent validation streams: RAG grounding, multi-method consensus, Bayesian confidence gating (0.65 threshold), and directionality verification.</div>
+      </div>
+      <div class="card card-accent" style="border-top-color:#ec4899">
+        <div class="card-icon" style="color:#ec4899">&#9670;</div>
+        <div class="card-title">Layer 6: FDA-Ready Regulatory Output</div>
+        <div class="card-text">Automated generation of mechanistic rationale documentation aligned with FDA BQP submission requirements. The Explain module produces regulatory-grade dossiers.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>3</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 4: HALLUCINATION MITIGATION          -->
+<!-- ========================================== -->
+<div class="slide" style="background:var(--bg2)">
+  <div class="slide-inner">
+    <div class="slide-label">Critical Differentiator</div>
+    <div class="slide-title">4-Layer Hallucination Mitigation</div>
+    <div class="slide-subtitle">No existing commercial platform has implemented a dedicated biological hallucination mitigation layer. BiRAGAS is first-of-kind.</div>
+
+    <div class="grid-2" style="margin:30px 0">
+      <div>
+        <div class="card" style="margin-bottom:18px;border-left:3px solid #3b82f6">
+          <div class="card-title" style="color:#60a5fa">Layer 1: Bio-RAG Grounding</div>
+          <div class="card-text">Every causal claim is validated against the 8.6M biological vector knowledge base. Claims without evidence anchors are flagged or suppressed before reaching output.</div>
+        </div>
+        <div class="card" style="margin-bottom:18px;border-left:3px solid #8b5cf6">
+          <div class="card-title" style="color:#c4b5fd">Layer 2: Multi-Method Consensus</div>
+          <div class="card-text">Every analytical method has systematic blind spots. BiRAGAS requires agreement across multiple independent methods before confirming any causal relationship.</div>
+        </div>
+        <div class="card" style="margin-bottom:18px;border-left:3px solid #06b6d4">
+          <div class="card-title" style="color:#67e8f9">Layer 3: Bayesian Confidence Gating</div>
+          <div class="card-text">Composite confidence threshold of 0.65 (optimized F1 score) serves as the quality gate. Claims below threshold are excluded from outputs.</div>
+        </div>
+        <div class="card" style="border-left:3px solid #10b981">
+          <div class="card-title" style="color:#6ee7b7">Layer 4: Directionality Verification</div>
+          <div class="card-text">4-method directionality battery including two-sample MR with instrument validity testing. Causal direction confirmed independently before output.</div>
+        </div>
+      </div>
+      <div>
+        <div class="callout callout-red" style="margin-bottom:20px">
+          <strong style="color:#ef4444">The Cost of Unmitigated Hallucination</strong><br>
+          <span style="font-size:13px;color:var(--text)">Documented historical cases of biological AI hallucination-driven pharmaceutical failures represent approximately <strong style="color:#ef4444">$8&ndash;10 billion</strong> in collectively wasted investment &mdash; in drug programs that reached Phase II/III before the error was discovered.</span>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px">
+          <h3 style="font-size:16px;margin-bottom:14px">5 Hallucination Categories Addressed</h3>
+          <div style="font-size:13px;color:var(--text);line-height:2">
+            <div>1. <strong>Plausible but false</strong> pathway connections</div>
+            <div>2. <strong>Direction reversal</strong> &mdash; cause vs. consequence</div>
+            <div>3. <strong>Spurious correlation</strong> in high-dimensional space</div>
+            <div>4. <strong>Overfitting</strong> to dataset-specific noise</div>
+            <div>5. <strong>Cross-domain confabulation</strong> of mechanisms</div>
+          </div>
+        </div>
+        <div class="callout callout-green" style="margin-top:20px">
+          <strong style="color:#10b981">Competitive Moat:</strong> Building a biologically valid hallucination mitigation system requires domain expertise that cannot be hired &mdash; it must be grown over 15+ years of clinical-computational integration.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>4</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 5: 7 INTENT MODULES                  -->
+<!-- ========================================== -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-label">Platform Capabilities</div>
+    <div class="slide-title">7 Intent Modules</div>
+    <div class="slide-subtitle">Each module addresses a fundamentally different analytical question in drug discovery &mdash; creating a self-reinforcing revenue engine as pharmaceutical partners naturally progress through the engagement lifecycle.</div>
+
+    <div class="grid-7" style="margin:30px 0">
+      <div class="module-card" style="border-top:3px solid #3b82f6">
+        <div class="module-num" style="color:#3b82f6">MODULE 1</div>
+        <div class="module-name">Discovery</div>
+        <div class="module-desc">De novo causal graph construction. Finding what no one has looked for.</div>
+      </div>
+      <div class="module-card" style="border-top:3px solid #8b5cf6">
+        <div class="module-num" style="color:#8b5cf6">MODULE 2</div>
+        <div class="module-name">Directed Edge</div>
+        <div class="module-desc">Validates or refutes a specific proposed A→B causal relationship with multi-method evidence.</div>
+      </div>
+      <div class="module-card" style="border-top:3px solid #06b6d4">
+        <div class="module-num" style="color:#06b6d4">MODULE 3</div>
+        <div class="module-name">Intervention</div>
+        <div class="module-desc">Simulates downstream molecular consequences of a specified pharmacological intervention.</div>
+      </div>
+      <div class="module-card" style="border-top:3px solid #10b981">
+        <div class="module-num" style="color:#10b981">MODULE 4</div>
+        <div class="module-name">Comparative</div>
+        <div class="module-desc">Identifies molecular drivers that distinguish patient subgroups with identical clinical phenotypes.</div>
+      </div>
+      <div class="module-card" style="border-top:3px solid #f59e0b">
+        <div class="module-num" style="color:#f59e0b">MODULE 5</div>
+        <div class="module-name">Counterfactual</div>
+        <div class="module-desc">Determines what molecular context would have been needed for non-responders to respond.</div>
+      </div>
+      <div class="module-card" style="border-top:3px solid #ec4899">
+        <div class="module-num" style="color:#ec4899">MODULE 6</div>
+        <div class="module-name">Explain</div>
+        <div class="module-desc">Regulatory-grade natural language generation for FDA-ready mechanistic documentation.</div>
+      </div>
+      <div class="module-card" style="border-top:3px solid #14b8a6">
+        <div class="module-num" style="color:#14b8a6">MODULE 7</div>
+        <div class="module-name">Standard Bio</div>
+        <div class="module-desc">Conventional bioinformatics with BiRAGAS's quality infrastructure for comparison benchmarks.</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:10px">
+      <div class="callout callout-blue">
+        <strong style="color:var(--accent-ll)">Revenue Engine:</strong> A pharmaceutical company that begins with Discovery will naturally progress through Directed Edge, Intervention, Comparative, and Counterfactual &mdash; creating expanding multi-year engagement.
+      </div>
+      <div class="callout callout-green">
+        <strong style="color:var(--green)">Unit Economics:</strong> A Directed Edge engagement typically costs $200K&ndash;$500K. The expected value &mdash; preventing a $20&ndash;50M commitment to a false target &mdash; represents 40&ndash;250x ROI for the pharmaceutical partner.
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>5</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 6: MARKET OPPORTUNITY                -->
+<!-- ========================================== -->
+<div class="slide" style="background:var(--bg2)">
+  <div class="slide-inner">
+    <div class="slide-label">Market Opportunity</div>
+    <div class="slide-title">Multi-Market Intersection</div>
+    <div class="slide-subtitle">BiRAGAS occupies a strategic intersection of seven distinct and simultaneously expanding markets.</div>
+
+    <div class="grid-2" style="margin:30px 0">
+      <div>
+        <h3 style="color:#3b82f6;font-size:16px;margin-bottom:16px">Tier 1: Core Life Science AI Markets</h3>
+        <div class="card" style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="card-title">AI-Driven Drug Discovery</div>
+              <div class="card-text">Growing from $1.4B to $9.7B by 2030 (6.9x)</div>
+            </div>
+            <div class="stat-val" style="font-size:28px;color:#3b82f6">$9.7B</div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="card-title">Multi-Omics Analytics</div>
+              <div class="card-text">Clinical genomics & transcriptomics market</div>
+            </div>
+            <div class="stat-val" style="font-size:28px;color:#8b5cf6">$4.2B</div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="card-title">Companion Diagnostics (CDx)</div>
+              <div class="card-text">Precision medicine biomarker panels</div>
+            </div>
+            <div class="stat-val" style="font-size:28px;color:#06b6d4">$8.5B</div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="card-title">Precision Nephrology</div>
+              <div class="card-text">Blue Ocean beachhead &mdash; zero competitors</div>
+            </div>
+            <div class="stat-val" style="font-size:28px;color:#10b981">$3.4B</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="color:#f59e0b;font-size:16px;margin-bottom:16px">Tier 2: AI Technology Partners & Acquirers</h3>
+        <div class="card" style="margin-bottom:12px">
+          <div class="card-title">NVIDIA BioNeMo</div>
+          <div class="card-text">BiRAGAS provides validated causal inference + hallucination mitigation that BioNeMo's foundation models lack. Most strategically aligned acquirer.</div>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <div class="card-title">Google DeepMind / Isomorphic Labs</div>
+          <div class="card-text">AlphaFold solves structural biology but cannot determine causal relationships between molecules. BiRAGAS fills this gap.</div>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <div class="card-title">Microsoft Azure Health AI</div>
+          <div class="card-text">Azure health infrastructure needs causal intelligence layer. BiRAGAS transforms correlational patient data into mechanistic insights.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Amazon AWS HealthLake</div>
+          <div class="card-text">HealthLake aggregates clinical data but lacks causal analytical intelligence to generate drug discovery insights.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>6</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 7: COMPETITIVE LANDSCAPE             -->
+<!-- ========================================== -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-label">Competitive Landscape</div>
+    <div class="slide-title">No Competitor Has the Full Stack</div>
+    <div class="slide-subtitle">No current market participant has assembled the full BiRAGAS capability stack.</div>
+
+    <table class="comp-table" style="margin:30px 0">
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th style="text-align:center">Existing Genomics Tools</th>
+          <th style="text-align:center">AI Drug Discovery Cos</th>
+          <th style="text-align:center">CRO Bioinformatics</th>
+          <th style="text-align:center;color:#10b981">BiRAGAS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight:600;color:var(--text-bright)">Causal Inference (not correlation)</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td style="text-align:center;color:#f59e0b">Partial</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td class="comp-highlight" style="text-align:center;color:#10b981;font-weight:700">&#10003; Full</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--text-bright)">Hallucination Mitigation</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td class="comp-highlight" style="text-align:center;color:#10b981;font-weight:700">&#10003; 4-Layer</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--text-bright)">FDA-Ready Mechanistic Output</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td style="text-align:center;color:#f59e0b">Manual</td>
+          <td class="comp-highlight" style="text-align:center;color:#10b981;font-weight:700">&#10003; Automated</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--text-bright)">Multi-Omics Integration</td>
+          <td style="text-align:center;color:#f59e0b">1&ndash;2 types</td>
+          <td style="text-align:center;color:#f59e0b">2&ndash;3 types</td>
+          <td style="text-align:center;color:#f59e0b">Variable</td>
+          <td class="comp-highlight" style="text-align:center;color:#10b981;font-weight:700">&#10003; 9 Streams</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--text-bright)">CDx Co-Development Capability</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td class="comp-highlight" style="text-align:center;color:#10b981;font-weight:700">&#10003; Built-in</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--text-bright)">Patient-Level Resolution</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td style="text-align:center;color:#f59e0b">Limited</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td class="comp-highlight" style="text-align:center;color:#10b981;font-weight:700">&#10003; Per-Patient</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600;color:var(--text-bright)">Bio-RAG Knowledge Base</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td style="text-align:center;color:#ef4444">&#10007;</td>
+          <td class="comp-highlight" style="text-align:center;color:#10b981;font-weight:700">&#10003; 8.6M Vectors</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-amber">
+      <strong style="color:var(--amber)">Replication Barrier:</strong> $23M invested over 15 years. 8.6M curated biological vectors cannot be purchased. Regulatory alignment architecture requires deep FDA domain expertise. Capital efficiency precedent means a competitor needs comparable time and investment while BiRAGAS extends its lead.
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>7</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 8: PRECISION NEPHROLOGY BEACHHEAD    -->
+<!-- ========================================== -->
+<div class="slide" style="background:var(--bg2)">
+  <div class="slide-inner">
+    <div class="slide-label">Blue Ocean Strategy</div>
+    <div class="slide-title">Precision Nephrology Beachhead</div>
+    <div class="slide-subtitle">Three molecular phenotypes define a multi-billion dollar Blue Ocean with zero current competitors.</div>
+
+    <div class="grid-3" style="margin:30px 0">
+      <div class="card" style="border-top:3px solid #3b82f6">
+        <div class="card-icon" style="font-size:36px;color:#3b82f6">&#9672;</div>
+        <div class="card-title">IgA Nephropathy</div>
+        <div class="card-text" style="margin-bottom:12px">Mechanistically heterogeneous. No validated molecular subtyping exists. BiRAGAS identifies causal driver subtypes (complement-driven, ROCK2-driven) that predict therapeutic response.</div>
+        <div class="pill" style="background:rgba(59,130,246,0.15);color:#60a5fa">CDx opportunity</div>
+      </div>
+      <div class="card" style="border-top:3px solid #8b5cf6">
+        <div class="card-icon" style="font-size:36px;color:#8b5cf6">&#9672;</div>
+        <div class="card-title">Focal Segmental Glomerulosclerosis</div>
+        <div class="card-text" style="margin-bottom:12px">TRPC6 channel dysfunction vs. complement pathway &mdash; clinically identical patients with fundamentally different molecular drivers. Only causal inference can distinguish them.</div>
+        <div class="pill" style="background:rgba(139,92,246,0.15);color:#c4b5fd">First-mover advantage</div>
+      </div>
+      <div class="card" style="border-top:3px solid #10b981">
+        <div class="card-icon" style="font-size:36px;color:#10b981">&#9672;</div>
+        <div class="card-title">Diabetic Kidney Disease</div>
+        <div class="card-text" style="margin-bottom:12px">Largest patient population. Multiple causal pathways converge on kidney fibrosis. BiRAGAS maps individual patient molecular trajectories to identify intervention windows.</div>
+        <div class="pill" style="background:rgba(16,185,129,0.15);color:#6ee7b7">Highest TAM segment</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:24px;align-items:center;margin-top:20px">
+      <div class="stat-box" style="flex:1">
+        <div class="stat-val" style="color:#10b981">$3.4B</div>
+        <div class="stat-lbl">Addressable Market in Precision Nephrology Alone</div>
+      </div>
+      <div class="stat-box" style="flex:1">
+        <div class="stat-val" style="color:#3b82f6">0</div>
+        <div class="stat-lbl">Current Competitors in Molecular Nephrology Subtyping</div>
+      </div>
+      <div class="stat-box" style="flex:1">
+        <div class="stat-val" style="color:#f59e0b">1st</div>
+        <div class="stat-lbl">Company to Develop Validated CDx Panels Owns the Market</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>8</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 9: FDA REGULATORY STRATEGY           -->
+<!-- ========================================== -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-label">Regulatory Strategy</div>
+    <div class="slide-title">FDA Alignment by Design</div>
+    <div class="slide-subtitle">Regulatory alignment is the architectural foundation &mdash; not a feature added later. This creates a structural competitive advantage that grows more powerful every year.</div>
+
+    <div class="grid-2" style="margin:30px 0">
+      <div>
+        <div class="callout callout-blue" style="margin-bottom:20px">
+          <strong style="color:var(--accent-ll)">Key Insight:</strong> Since 2019, FDA has increasingly required <strong>mechanistic</strong> &mdash; not merely associative &mdash; evidence for biomarker qualification. The vast majority of existing tools produce associative evidence and <em>cannot satisfy</em> current FDA requirements.
+        </div>
+
+        <div class="card" style="margin-bottom:14px;border-left:3px solid #3b82f6">
+          <div class="card-title" style="color:#60a5fa">Biomarker Qualification Program (BQP)</div>
+          <div class="card-text">BiRAGAS outputs &mdash; mechanistic causal DAGs with confidence scores &mdash; map directly onto FDA BQP submission requirements. The Explain module produces human-readable mechanistic rationale.</div>
+        </div>
+        <div class="card" style="margin-bottom:14px;border-left:3px solid #8b5cf6">
+          <div class="card-title" style="color:#c4b5fd">Companion Diagnostic Co-Development</div>
+          <div class="card-text">FDA CDx pathway (21 CFR 809.40) requires demonstrating patient selection for therapeutic benefit. BiRAGAS's Comparative and Counterfactual modules produce this evidence directly.</div>
+        </div>
+        <div class="card" style="margin-bottom:14px;border-left:3px solid #10b981">
+          <div class="card-title" style="color:#6ee7b7">Breakthrough Device Designation</div>
+          <div class="card-text">BiRAGAS-derived CDx products targeting serious conditions (FSGS, IgAN) with no FDA-approved alternatives may qualify for accelerated review timelines (50%+ reduction).</div>
+        </div>
+        <div class="card" style="border-left:3px solid #f59e0b">
+          <div class="card-title" style="color:#fbbf24">510(k) / PMA Pathway Strategy</div>
+          <div class="card-text">Pre-submission FDA meetings planned. Pathway determination (510(k) vs PMA) based on specific CDx application and predicate device availability.</div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:30px;height:100%;display:flex;flex-direction:column;justify-content:center">
+          <h3 style="text-align:center;margin-bottom:24px;color:var(--accent-ll)">FDA Regulatory Tailwind</h3>
+          <div style="text-align:center;margin-bottom:30px">
+            <div style="font-size:80px;margin-bottom:10px">&#8599;</div>
+            <div style="font-size:14px;color:var(--text)">Each new FDA guidance document that raises the evidentiary bar for mechanistic proof <strong style="color:#10b981">increases BiRAGAS's competitive advantage</strong></div>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
+            <div class="pill" style="background:rgba(16,185,129,0.12);color:#10b981;font-size:11px">Complex Innovative Trial Designs</div>
+            <div class="pill" style="background:rgba(16,185,129,0.12);color:#10b981;font-size:11px">Precision Medicine Program</div>
+            <div class="pill" style="background:rgba(16,185,129,0.12);color:#10b981;font-size:11px">Biomarker Qualification</div>
+            <div class="pill" style="background:rgba(16,185,129,0.12);color:#10b981;font-size:11px">Digital Health Technologies</div>
+          </div>
+          <div class="callout callout-green" style="margin-top:24px;font-size:13px">
+            <strong>Structural moat:</strong> Competitors built on correlation cannot retrofit mechanistic evidence capability &mdash; it requires fundamental re-architecture.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>9</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 10: BUSINESS MODEL                   -->
+<!-- ========================================== -->
+<div class="slide" style="background:var(--bg2)">
+  <div class="slide-inner">
+    <div class="slide-label">Business Model</div>
+    <div class="slide-title">Diversified Revenue Architecture</div>
+    <div class="slide-subtitle">Near-term clinical services validate and fund while high-margin technology licensing scales.</div>
+
+    <div class="grid-2" style="margin:30px 0;gap:30px">
+      <div>
+        <h3 style="font-size:16px;color:#3b82f6;margin-bottom:16px">7 Revenue Channels</h3>
+
+        <div class="rev-row">
+          <div class="rev-label">Pharma Co-Development</div>
+          <div class="rev-bar"><div class="rev-fill" style="width:90%;background:linear-gradient(90deg,#3b82f6,#2563eb)">$5&ndash;15M / deal</div></div>
+        </div>
+        <div class="rev-row">
+          <div class="rev-label">CDx Licensing Royalties</div>
+          <div class="rev-bar"><div class="rev-fill" style="width:80%;background:linear-gradient(90deg,#8b5cf6,#7c3aed)">$10&ndash;30M / year</div></div>
+        </div>
+        <div class="rev-row">
+          <div class="rev-label">Platform-as-a-Service</div>
+          <div class="rev-bar"><div class="rev-fill" style="width:60%;background:linear-gradient(90deg,#06b6d4,#0891b2)">$5&ndash;20M ARR</div></div>
+        </div>
+        <div class="rev-row">
+          <div class="rev-label">CLIA Lab Services</div>
+          <div class="rev-bar"><div class="rev-fill" style="width:40%;background:linear-gradient(90deg,#10b981,#059669)">$2&ndash;3M / year</div></div>
+        </div>
+        <div class="rev-row">
+          <div class="rev-label">FDA Dossier Generation</div>
+          <div class="rev-bar"><div class="rev-fill" style="width:50%;background:linear-gradient(90deg,#f59e0b,#d97706)">Regulatory SaaS</div></div>
+        </div>
+        <div class="rev-row">
+          <div class="rev-label">IP Licensing & Royalties</div>
+          <div class="rev-bar"><div class="rev-fill" style="width:70%;background:linear-gradient(90deg,#ec4899,#db2777)">Algorithmic patents</div></div>
+        </div>
+        <div class="rev-row">
+          <div class="rev-label">Academic & Biotech PaaS</div>
+          <div class="rev-bar"><div class="rev-fill" style="width:35%;background:linear-gradient(90deg,#14b8a6,#0d9488)">Volume market</div></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-size:16px;color:#f59e0b;margin-bottom:16px">Series A Use of Proceeds</h3>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px">
+          <div class="proceed-row">
+            <div class="proceed-pct" style="color:#3b82f6">35%</div>
+            <div class="proceed-info">
+              <h4>Platform Infrastructure Scale</h4>
+              <p>FASTQ integration, single-cell resolution, cloud infrastructure</p>
+            </div>
+          </div>
+          <div class="proceed-row">
+            <div class="proceed-pct" style="color:#8b5cf6">25%</div>
+            <div class="proceed-info">
+              <h4>Business Development & Partnerships</h4>
+              <p>BD team for pharma co-development + CDx licensing deals</p>
+            </div>
+          </div>
+          <div class="proceed-row">
+            <div class="proceed-pct" style="color:#06b6d4">20%</div>
+            <div class="proceed-info">
+              <h4>Clinical Validation Studies</h4>
+              <p>Prospective studies for FDA submissions and CDx agreements</p>
+            </div>
+          </div>
+          <div class="proceed-row">
+            <div class="proceed-pct" style="color:#10b981">10%</div>
+            <div class="proceed-info">
+              <h4>Regulatory Affairs</h4>
+              <p>Pre-submission FDA meetings, BQP submissions, CDx filings</p>
+            </div>
+          </div>
+          <div class="proceed-row" style="border-bottom:none">
+            <div class="proceed-pct" style="color:#f59e0b">10%</div>
+            <div class="proceed-info">
+              <h4>Operations & Working Capital</h4>
+              <p>CLIA lab expansion, personnel, operating runway</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>10</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 11: IP STRATEGY                      -->
+<!-- ========================================== -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-label">Intellectual Property</div>
+    <div class="slide-title">Multi-Layered Defensive Moat</div>
+    <div class="slide-subtitle">IP protection operates simultaneously at algorithm, system, knowledge, and data levels.</div>
+
+    <div class="grid-4" style="margin:30px 0">
+      <div class="card" style="border-top:3px solid #3b82f6">
+        <div class="card-icon" style="color:#3b82f6;font-size:32px">&#9670;</div>
+        <div class="card-title">Algorithmic Patents</div>
+        <div class="card-text">Core causal inference methodology &mdash; combination of DAG construction, Mendelian Randomization validation, and Bayesian confidence aggregation &mdash; as patent-protected novel composition.</div>
+      </div>
+      <div class="card" style="border-top:3px solid #8b5cf6">
+        <div class="card-icon" style="color:#8b5cf6;font-size:32px">&#9670;</div>
+        <div class="card-title">8.6M Vector Database</div>
+        <div class="card-text">Proprietary trade secret. Curated biological vectors represent years of domain-expert curation. Cannot be purchased or quickly replicated. Irreplaceable competitive asset.</div>
+      </div>
+      <div class="card" style="border-top:3px solid #10b981">
+        <div class="card-icon" style="color:#10b981;font-size:32px">&#9670;</div>
+        <div class="card-title">System Architecture</div>
+        <div class="card-text">7-phase pipeline with 23 modules, 7 Intent Modules, PSI Framework, 4-layer hallucination mitigation. System-level integration patents protect the full stack.</div>
+      </div>
+      <div class="card" style="border-top:3px solid #f59e0b">
+        <div class="card-icon" style="color:#f59e0b;font-size:32px">&#9670;</div>
+        <div class="card-title">Data & Regulatory Moat</div>
+        <div class="card-text">CLIA-validated patient data pipeline, FDA-aligned output formats, and clinical validation datasets create a data moat that strengthens with every engagement.</div>
+      </div>
+    </div>
+
+    <div class="callout callout-amber">
+      <strong style="color:var(--amber)">Capital Efficiency Precedent:</strong> $23M invested over 15 years to reach BiRAGAS v1.0. A competitor would need comparable capital <em>and</em> time &mdash; during which BiRAGAS extends its lead with each new pharma partnership and FDA submission.
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>11</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 12: TEAM                             -->
+<!-- ========================================== -->
+<div class="slide" style="background:var(--bg2)">
+  <div class="slide-inner">
+    <div class="slide-label">Leadership</div>
+    <div class="slide-title">Uniquely Qualified Founder</div>
+    <div class="slide-subtitle">An exceptionally rare professional archetype &mdash; the intersection of clinical medicine, computational biology, and regulatory expertise.</div>
+
+    <div class="grid-2" style="margin:30px 0;gap:30px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px">
+        <h3 style="font-size:24px;margin-bottom:4px">Dr. Mohamad Ammar Ayass</h3>
+        <div style="font-size:14px;color:var(--accent-ll);margin-bottom:20px">MD, FCCP &mdash; Founder & CEO</div>
+
+        <div style="font-size:13px;color:var(--text);line-height:1.8">
+          <div style="margin-bottom:16px">
+            <strong style="color:var(--text-bright)">Clinical:</strong> Board-certified Pulmonary-Critical Care Medicine and Nephrology. Practicing physician-scientist with deep understanding of what FDA reviewers require.
+          </div>
+          <div style="margin-bottom:16px">
+            <strong style="color:var(--text-bright)">Computational:</strong> Deep expertise in multi-omics analysis, causal inference algorithms, and biological AI systems. Designed and built the entire BiRAGAS architecture.
+          </div>
+          <div style="margin-bottom:16px">
+            <strong style="color:var(--text-bright)">Research:</strong> 15 years of sustained R&D investment ($23M self-funded). This level of conviction and financial dedication is extraordinarily rare.
+          </div>
+          <div>
+            <strong style="color:var(--text-bright)">Regulatory:</strong> Clinical practice in heavily regulated medical environments translates directly into understanding what FDA needs from a mechanistic perspective.
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="callout callout-green" style="margin-bottom:20px">
+          <strong style="color:var(--green)">Why This Matters:</strong> Most AI drug discovery companies are founded by computational scientists who lack clinical intuition. The reverse &mdash; clinicians who cannot build ML systems &mdash; is equally common. Dr. Ayass is the rare intersection of both.
+        </div>
+        <div class="grid-2" style="gap:14px">
+          <div class="stat-box">
+            <div class="stat-val" style="color:#3b82f6;font-size:28px">15</div>
+            <div class="stat-lbl">Years of R&D</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:#10b981;font-size:28px">$23M</div>
+            <div class="stat-lbl">Self-Funded</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:#8b5cf6;font-size:28px">2x</div>
+            <div class="stat-lbl">Board Certified</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:#f59e0b;font-size:28px">7</div>
+            <div class="stat-lbl">Pipeline Phases</div>
+          </div>
+        </div>
+        <div class="callout callout-blue" style="margin-top:20px">
+          <strong style="color:var(--accent-ll)">Domain Moat:</strong> The hallucination mitigation architecture required domain expertise that cannot be hired &mdash; it must be grown over 15+ years of clinical-computational integration.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>12</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 13: RISK MANAGEMENT                  -->
+<!-- ========================================== -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-label">Risk Management</div>
+    <div class="slide-title">Key Risks & Mitigations</div>
+    <div class="slide-subtitle">Transparent assessment of risks with specific, credible mitigation strategies.</div>
+
+    <div style="margin:30px 0">
+      <div class="risk-row">
+        <div class="risk-tag" style="background:rgba(245,158,11,0.15);color:#f59e0b">Medium</div>
+        <div class="risk-content">
+          <h4>Regulatory Uncertainty</h4>
+          <p>FDA may evolve requirements. <strong>Mitigation:</strong> BiRAGAS's mechanistic output format aligns with every proposed FDA guidance evolution. Each new FDA requirement increases BiRAGAS's advantage over correlation-based tools.</p>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-tag" style="background:rgba(245,158,11,0.15);color:#f59e0b">Medium</div>
+        <div class="risk-content">
+          <h4>Pharma Adoption Cycle</h4>
+          <p>Long enterprise sales cycles in pharmaceutical industry. <strong>Mitigation:</strong> CLIA lab revenue provides near-term cash flow while pharma partnerships develop. Multiple simultaneous BD conversations diversify pipeline.</p>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-tag" style="background:rgba(59,130,246,0.15);color:#60a5fa">Low</div>
+        <div class="risk-content">
+          <h4>Technology Competition</h4>
+          <p>Large tech companies enter the space. <strong>Mitigation:</strong> 15-year head start, 8.6M curated vectors, $23M invested. Replication requires comparable time and domain expertise. Tech companies are more likely acquirers than competitors.</p>
+        </div>
+      </div>
+      <div class="risk-row">
+        <div class="risk-tag" style="background:rgba(59,130,246,0.15);color:#60a5fa">Low</div>
+        <div class="risk-content">
+          <h4>Key Person Risk</h4>
+          <p>Founder concentration. <strong>Mitigation:</strong> Platform is now codified in software (23 modules, 7 phases). Series A proceeds fund team expansion. Knowledge is embedded in architecture, not solely in people.</p>
+        </div>
+      </div>
+      <div class="risk-row" style="border-bottom:none">
+        <div class="risk-tag" style="background:rgba(59,130,246,0.15);color:#60a5fa">Low</div>
+        <div class="risk-content">
+          <h4>Data Access & Privacy</h4>
+          <p>Patient data regulation. <strong>Mitigation:</strong> Existing CLIA lab provides compliant data pipeline. Platform operates on de-identified multi-omics data with established consent frameworks.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>13</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 14: MILESTONES & TIMELINE            -->
+<!-- ========================================== -->
+<div class="slide" style="background:var(--bg2)">
+  <div class="slide-inner">
+    <div class="slide-label">Value Creation Timeline</div>
+    <div class="slide-title">Milestones: 3-Year & 5-Year Trajectory</div>
+
+    <div class="grid-2" style="margin:30px 0;gap:40px">
+      <div>
+        <h3 style="color:#3b82f6;margin-bottom:20px">Year 1&ndash;2: Platform Scale & Partnership Acceleration</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">Platform Expansion</div>
+            <div class="tl-text">FASTQ integration + single-cell resolution deployed &mdash; expanding addressable disease categories beyond bulk transcriptomics</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Pharma Partnerships</div>
+            <div class="tl-text">2&ndash;3 signed co-development agreements with milestone payments of <strong style="color:#10b981">$5&ndash;15M per agreement</strong></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">FDA Submission</div>
+            <div class="tl-text">First validated biomarker panel in precision nephrology submitted to FDA under the Biomarker Qualification Program</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">CLIA Lab Scale</div>
+            <div class="tl-text">CLIA lab revenue growing to <strong style="color:#10b981">$2&ndash;3M annually</strong> as clinical transcriptomic profiling services scale</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="color:#10b981;margin-bottom:20px">Year 3&ndash;5: Revenue Inflection & Market Leadership</h3>
+        <div class="timeline">
+          <div class="tl-item" style="--tl-color:#10b981">
+            <div class="tl-year" style="color:#6ee7b7">FDA Approval</div>
+            <div class="tl-text">First FDA-qualified biomarker panel approved &mdash; generating CDx licensing revenue of <strong style="color:#10b981">$10&ndash;30M per year</strong></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year" style="color:#6ee7b7">Partnership Scale</div>
+            <div class="tl-text">5&ndash;10 pharma co-development partnerships generating aggregate milestone and royalty revenues of <strong style="color:#10b981">$50&ndash;150M</strong></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year" style="color:#6ee7b7">PaaS Launch</div>
+            <div class="tl-text">Platform-as-a-Service for academic and mid-tier biotech generating <strong style="color:#10b981">$5&ndash;20M ARR</strong></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year" style="color:#6ee7b7">Regulatory SaaS</div>
+            <div class="tl-text">Automated FDA dossier generation deployed &mdash; opening regulatory services as a distinct revenue stream</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>14</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 15: EXIT STRATEGY                    -->
+<!-- ========================================== -->
+<div class="slide">
+  <div class="slide-inner">
+    <div class="slide-label">Exit Strategy</div>
+    <div class="slide-title">Multiple Credible Exit Pathways</div>
+    <div class="slide-subtitle">Supported by precedent transactions in precision medicine and AI drug discovery.</div>
+
+    <div class="grid-3" style="margin:30px 0">
+      <div class="exit-card" style="border-top:3px solid #3b82f6">
+        <div class="exit-name">Strategic Pharma Acquisition</div>
+        <div class="exit-val" style="color:#3b82f6">$1&ndash;5B+</div>
+        <div class="exit-desc">AstraZeneca, Pfizer, Novartis, Eli Lilly have demonstrated willingness to pay premium valuations for AI-driven drug discovery platforms with validated biomarker IP.</div>
+      </div>
+      <div class="exit-card" style="border-top:3px solid #8b5cf6">
+        <div class="exit-name">Diagnostics Company Acquisition</div>
+        <div class="exit-val" style="color:#8b5cf6">$2&ndash;4B</div>
+        <div class="exit-desc">Foundation Medicine acquired by Roche for $2.4B. Guardant Health, Exact Sciences would value the CDx pipeline and causal inference methodology.</div>
+      </div>
+      <div class="exit-card" style="border-top:3px solid #10b981">
+        <div class="exit-name">AI Technology Acquisition</div>
+        <div class="exit-val" style="color:#10b981">$3&ndash;10B+</div>
+        <div class="exit-desc">NVIDIA, Google/DeepMind, Microsoft, Amazon, Samsung &mdash; all have strategic gaps that BiRAGAS uniquely fills. AI acquisitions command higher multiples.</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap:24px">
+      <div class="card" style="border-left:3px solid #f59e0b">
+        <div class="card-title" style="color:#fbbf24">Strategic Licensing (No Full Exit)</div>
+        <div class="card-text">Large pharma licensing deals for specific disease area IP rights can generate substantial returns. Comparable: Vertex / CRISPR Therapeutics gene editing licensing valued at $900M+.</div>
+      </div>
+      <div class="card" style="border-left:3px solid #ec4899">
+        <div class="card-title" style="color:#f9a8d4">IPO Pathway</div>
+        <div class="card-text">With $30&ndash;50M ARR and 2&ndash;3 FDA submissions in progress, BiRAGAS supports an IPO in the precision medicine / AI drug discovery category. Comparable public valuations: Recursion at $8B.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>15</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 16: WHY NOW                          -->
+<!-- ========================================== -->
+<div class="slide" style="background:var(--bg2)">
+  <div class="slide-inner">
+    <div class="slide-label">Investment Timing</div>
+    <div class="slide-title">Why Now?</div>
+    <div class="slide-subtitle">Several converging forces make the 2025 window uniquely favorable &mdash; and uniquely costly to miss.</div>
+
+    <div class="grid-3" style="margin:30px 0">
+      <div class="card" style="border-top:3px solid #10b981">
+        <div class="card-icon" style="color:#10b981;font-size:32px">&#10003;</div>
+        <div class="card-title">Platform Is Live</div>
+        <div class="card-text">BiRAGAS v1.0 is operational with a real patient data pipeline. This is not a pre-revenue, pre-product investment &mdash; it is a <strong style="color:#10b981">scaling investment</strong> in proven technology.</div>
+      </div>
+      <div class="card" style="border-top:3px solid #3b82f6">
+        <div class="card-icon" style="color:#3b82f6;font-size:32px">&#8599;</div>
+        <div class="card-title">FDA Tailwind Accelerating</div>
+        <div class="card-text">FDA's increasing emphasis on mechanistic proof creates a structural market advantage that <strong style="color:#3b82f6">grows more powerful every year</strong>. Each new guidance raises BiRAGAS's moat.</div>
+      </div>
+      <div class="card" style="border-top:3px solid #f59e0b">
+        <div class="card-icon" style="color:#f59e0b;font-size:32px">&#9670;</div>
+        <div class="card-title">Market at Inflection</div>
+        <div class="card-text">AI drug discovery: $1.4B → $9.7B by 2030 (6.9x). Pharma urgently needs to recover clinical trial success rates. BiRAGAS at <strong style="color:#f59e0b">highest-value position</strong>.</div>
+      </div>
+      <div class="card" style="border-top:3px solid #8b5cf6">
+        <div class="card-icon" style="color:#8b5cf6;font-size:32px">&#9201;</div>
+        <div class="card-title">Window Is Finite</div>
+        <div class="card-text">No competitor has assembled the full capability stack. Series A capital enables Ayass to <strong style="color:#8b5cf6">establish market leadership</strong> before the window closes.</div>
+      </div>
+      <div class="card" style="border-top:3px solid #06b6d4">
+        <div class="card-icon" style="color:#06b6d4;font-size:32px">&#9678;</div>
+        <div class="card-title">Blue Ocean in Nephrology</div>
+        <div class="card-text">$3.4B addressable market with <strong style="color:#06b6d4">zero competitors</strong> in molecular subtyping. First validated CDx panels will define the market.</div>
+      </div>
+      <div class="card" style="border-top:3px solid #ec4899">
+        <div class="card-icon" style="color:#ec4899;font-size:32px">&#9733;</div>
+        <div class="card-title">Multiple Exit Paths</div>
+        <div class="card-text">Pharma acquisition, diagnostics acquisition, AI tech acquisition, licensing, or IPO. <strong style="color:#ec4899">Comparable transactions: $1B&ndash;10B+</strong> across multiple pathways.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ayass Bioscience LLC</span><span>16</span></div>
+</div>
+
+<div class="slide-divider"></div>
+
+<!-- ========================================== -->
+<!-- SLIDE 17: THE ASK / CLOSING                -->
+<!-- ========================================== -->
+<div class="slide hero" style="background:linear-gradient(135deg, #06090f 0%, #0c1a3a 30%, #152952 50%, #0c1a3a 70%, #06090f 100%)">
+  <div class="slide-inner" style="text-align:center">
+    <div class="slide-label" style="font-size:14px;letter-spacing:4px;margin-bottom:30px">Executive Investment Summary</div>
+
+    <div style="max-width:900px;margin:0 auto 40px;font-size:17px;color:var(--text);line-height:1.8">
+      The pharmaceutical industry's 90% clinical trial failure rate is primarily a problem of <strong style="color:#ef4444">causal ignorance</strong>. Drug programs advance based on correlational biomarker evidence that fails to identify true molecular drivers of disease.
+    </div>
+
+    <div style="max-width:900px;margin:0 auto 40px;font-size:17px;color:var(--text);line-height:1.8">
+      BiRAGAS is the <strong style="color:#10b981">only platform in existence</strong> that autonomously transforms raw biological measurements into directed, causal molecular proof suitable for FDA regulatory submissions.
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin:40px 0">
+      <div class="stat-box" style="min-width:180px;background:rgba(37,99,235,0.1);border-color:rgba(37,99,235,0.3)">
+        <div class="stat-val" style="color:#3b82f6;font-size:28px">$40&ndash;55M</div>
+        <div class="stat-lbl">Pre-Money Valuation</div>
+      </div>
+      <div class="stat-box" style="min-width:180px;background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.3)">
+        <div class="stat-val" style="color:#10b981;font-size:28px">$3.4B</div>
+        <div class="stat-lbl">Nephrology TAM</div>
+      </div>
+      <div class="stat-box" style="min-width:180px;background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.3)">
+        <div class="stat-val" style="color:#f59e0b;font-size:28px">$9.7B</div>
+        <div class="stat-lbl">AI Drug Discovery by 2030</div>
+      </div>
+      <div class="stat-box" style="min-width:180px;background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.3)">
+        <div class="stat-val" style="color:#8b5cf6;font-size:28px">$1&ndash;10B+</div>
+        <div class="stat-lbl">Exit Comparables</div>
+      </div>
+    </div>
+
+    <div style="font-size:18px;color:var(--text-bright);margin:30px 0;font-weight:600">
+      This is not an incremental improvement on existing tools.<br>
+      It is a <span style="color:#10b981">category-defining platform</span> that addresses the single most costly failure mode in drug development.
+    </div>
+
+    <div style="margin-top:40px">
+      <div style="font-size:24px;font-weight:800;color:var(--white);margin-bottom:8px">Ayass Bioscience LLC</div>
+      <div style="font-size:14px;color:var(--text-dim)">BiRAGAS Platform &middot; Series A</div>
+      <div style="font-size:13px;color:var(--text-dim);margin-top:4px">Confidential &mdash; Investor Presentation v7</div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Confidential</span><span>17</span></div>
+</div>
+
+</body>
+</html>
